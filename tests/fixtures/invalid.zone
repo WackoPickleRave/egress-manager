@@ -1,0 +1,8 @@
+not-a-cidr
+256.0.0.0/24
+1.2.3
+1.2.3.4/33
+abc.def.ghi.jkl/24
+1.2.3.4/-1
+hello world
+# just a comment

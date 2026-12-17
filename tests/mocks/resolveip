@@ -1,0 +1,22 @@
+#!/bin/sh
+domain="${4:-}"
+case "$domain" in
+    multi.example)
+        printf '%s\n' 192.0.2.10 192.0.2.11
+        ;;
+    changed.example)
+        printf '%s\n' 198.51.100.20
+        ;;
+    duplicate.example)
+        printf '%s\n' 192.0.2.10
+        ;;
+    failed.example|never.example)
+        exit 1
+        ;;
+    empty.example)
+        exit 0
+        ;;
+    *)
+        exit 1
+        ;;
+esac

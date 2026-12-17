@@ -1,0 +1,63 @@
+{
+    "admin/services/egress-manager": {
+        "title": "Egress Manager",
+        "order": 60,
+        "action": {
+            "type": "firstchild"
+        },
+        "depends": {
+            "acl": [ "luci-app-egress-manager" ],
+            "fs": {
+                "/etc/config/egress-manager": "file"
+            }
+        }
+    },
+    "admin/services/egress-manager/overview": {
+        "title": "Overview",
+        "order": 1,
+        "action": {
+            "type": "view",
+            "path": "egress-manager/overview"
+        }
+    },
+    "admin/services/egress-manager/lists": {
+        "title": "Lists",
+        "order": 2,
+        "action": {
+            "type": "view",
+            "path": "egress-manager/lists"
+        }
+    },
+    "admin/services/egress-manager/settings": {
+        "title": "Settings",
+        "order": 5,
+        "action": {
+            "type": "view",
+            "path": "egress-manager/settings"
+        }
+    },
+    "admin/services/egress-manager/logs": {
+        "title": "Logs",
+        "order": 6,
+        "action": {
+            "type": "view",
+            "path": "egress-manager/logs"
+        }
+    },
+    "admin/services/egress-manager/egresses": {
+        "title": "Egresses",
+        "order": 3,
+        "action": {
+            "type": "view",
+            "path": "egress-manager/egresses"
+        }
+    },
+    "admin/services/egress-manager/groups": {
+        "title": "Groups",
+        "order": 4,
+        "action": {
+            "type": "view",
+            "path": "egress-manager/groups"
+        }
+    }
+}

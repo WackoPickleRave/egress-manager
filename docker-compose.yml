@@ -1,0 +1,16 @@
+services:
+  openwrt-luci:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile.openwrt-luci
+      args:
+        OPENWRT_DOWNLOADS_URL: "${OPENWRT_DOWNLOADS_URL:-https://openwrt.tetaneutral.net}"
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8081:80"
+    environment:
+      OPENWRT_ROOT_PASSWORD: "root"
+      OPENWRT_LUCI_PORT: "8081"

@@ -1,0 +1,9 @@
+https://example.com
+*.example.com
+host.example.com:443
+bad_name.example
+192.0.2.1
+empty..label
+-leading.example
+trailing-.example
+nonascii-тест.example

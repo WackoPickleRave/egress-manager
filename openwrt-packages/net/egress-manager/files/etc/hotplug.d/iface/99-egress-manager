@@ -1,0 +1,38 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Trigger an immediate health check when an Egress or WAN reply interface changes state.
+
+egm_hotplug_iface() {
+    local sec
+    local matched=0
+
+    case "${ACTION:-}" in
+        ifup|ifdown|ifupdate) ;;
+        *) return 0 ;;
+    esac
+
+    [ "$(uci -q get egress-manager.global.enabled 2>/dev/null)" = "1" ] || return 0
+
+    if [ -n "${INTERFACE:-}" ]; then
+        for sec in $(uci -q show egress-manager 2>/dev/null | \
+            sed -n 's/^egress-manager\.\([^.=]*\)=egress$/\1/p'); do
+            [ "$(uci -q get "egress-manager.${sec}.enabled" 2>/dev/null || echo 1)" = "1" ] || continue
+            if [ "$(uci -q get "egress-manager.${sec}.network" 2>/dev/null)" = "$INTERFACE" ]; then
+                matched=1
+                break
+            fi
+        done
+    fi
+
+    if [ "$matched" -eq 0 ] && [ -n "${DEVICE:-}" ]; then
+        if [ "$(uci -q get egress-manager.global.wan_reply_device 2>/dev/null)" = "$DEVICE" ]; then
+            matched=1
+        fi
+    fi
+
+    if [ "$matched" -eq 1 ] && [ -x /usr/lib/egress-manager/health.sh ]; then
+        /usr/lib/egress-manager/health.sh once >/dev/null 2>&1 &
+    fi
+}
+
+egm_hotplug_iface

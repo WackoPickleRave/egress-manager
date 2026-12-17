@@ -1,0 +1,6 @@
+# Canonicalization and first-seen order
+Example.COM.
+multi.example    // trailing comment
+
+MIXED.Case.Example # hash comment
+multi.example

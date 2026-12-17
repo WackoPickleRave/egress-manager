@@ -1,0 +1,466 @@
+#!/bin/sh
+# Mock UCI (Unified Configuration Interface) for testing
+# Implements enough of the real OpenWrt UCI CLI for egress-manager scripts to work.
+#
+# Supports: get, set, add, add_list, delete, rename, commit, show, changes, revert
+# Config file format is standard UCI:
+#   config <type> ['<name>']
+#       option <key> '<value>'
+#       list <key> '<value>'
+#
+# Handles both tab and space indentation in config files.
+
+CONFIG_DIR="${UCI_CONFIG_DIR:-/etc/config}"
+
+usage() {
+    echo "Usage: uci [-q] [-X] <command> [arguments]" >&2
+    echo "Commands: get, set, add, add_list, delete, rename, commit, show, changes, revert" >&2
+    exit 1
+}
+
+QUIET=0
+NO_EXTENDED=0
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        -q) QUIET=1; shift ;;
+        -X) NO_EXTENDED=1; shift ;;
+        *) break ;;
+    esac
+done
+
+CMD="$1"
+shift 2>/dev/null || true
+
+case "$CMD" in
+    get)
+        ARG="$1"
+        if [ -z "$ARG" ]; then
+            [ "$QUIET" = "1" ] && exit 0
+            usage
+        fi
+
+        CONFIG="${ARG%%.*}"
+        REST="${ARG#*.}"
+
+        # If no dot, it's just a config name — not valid for get
+        if [ "$REST" = "$CONFIG" ]; then
+            [ "$QUIET" = "1" ] && exit 1
+            echo "uci: Invalid argument" >&2
+            exit 1
+        fi
+
+        SECTION="${REST%%.*}"
+        FILE="$CONFIG_DIR/$CONFIG"
+        [ -f "$FILE" ] || exit 1
+
+        # Check if there's an option part
+        REST2="${REST#*.}"
+        if [ "$REST2" = "$REST" ]; then
+            # No option — return section type
+            # e.g., uci get egress-manager.ru → should return "list"
+            awk -v sec="$SECTION" '
+                BEGIN { found=0 }
+                /^config / {
+                    type=$2
+                    gsub(/^[\047"]+|[\047"]+$/, "", type)
+                    name=$3
+                    gsub(/^[\047"]+|[\047"]+$/, "", name)
+                    if (name == sec) {
+                        print type
+                        found=1
+                        exit
+                    }
+                }
+                END { if (!found) exit 1 }
+            ' "$FILE"
+        else
+            # Has option — return option value(s)
+            OPTION="${REST2%%=*}"
+            # For list options, return all values (one per line)
+            # For option, return single value
+            awk -v sec="$SECTION" -v opt="$OPTION" '
+                BEGIN { in_sec=0; found=0 }
+                /^config / {
+                    in_sec=0
+                    type=$2
+                    gsub(/^[\047"]+|[\047"]+$/, "", type)
+                    name=$3
+                    gsub(/^[\047"]+|[\047"]+$/, "", name)
+                    if (name == sec) {
+                        in_sec=1
+                    }
+                }
+                in_sec && /^[[:space:]]*option / {
+                    key=$2
+                    gsub(/^[\047"]+|[\047"]+$/, "", key)
+                    if (key == opt) {
+                        $1=""; $2=""
+                        sub(/^[[:space:]]+/, "")
+                        val=$0
+                        gsub(/^[\047"]+|[\047"]+$/, "", val)
+                        print val
+                        found=1
+                        exit
+                    }
+                }
+                in_sec && /^[[:space:]]*list / {
+                    key=$2
+                    gsub(/^[\047"]+|[\047"]+$/, "", key)
+                    if (key == opt) {
+                        $1=""; $2=""
+                        sub(/^[[:space:]]+/, "")
+                        val=$0
+                        gsub(/^[\047"]+|[\047"]+$/, "", val)
+                        print val
+                        found=1
+                    }
+                }
+                END { if (!found) exit 1 }
+            ' "$FILE"
+        fi
+        ;;
+
+    set)
+        ARG="$1"
+        if [ -z "$ARG" ]; then
+            [ "$QUIET" = "1" ] && exit 1
+            usage
+        fi
+
+        CONFIG="${ARG%%.*}"
+        REST="${ARG#*.}"
+        SECTION="${REST%%.*}"
+        REST2="${REST#*.}"
+        OPTION="${REST2%%=*}"
+        VALUE="${REST2#*=}"
+
+        FILE="$CONFIG_DIR/$CONFIG"
+        [ -f "$FILE" ] || exit 1
+
+        # Named section assignment: uci set config.section=type.  An option
+        # assignment also contains "=", but has an additional dot before it.
+        if [ "$REST2" = "$REST" ]; then
+            case "$REST" in
+            *=*)
+                SECTION="${REST%%=*}"
+                VALUE="${REST#*=}"
+                if awk -v sec="$SECTION" '
+                    /^config / {
+                        name=$3
+                        gsub(/^[\047"]+|[\047"]+$/, "", name)
+                        if (name == sec) found=1
+                    }
+                    END { exit(found ? 0 : 1) }
+                ' "$FILE"; then
+                    awk -v sec="$SECTION" -v type="$VALUE" '
+                        /^config / {
+                            name=$3
+                            gsub(/^[\047"]+|[\047"]+$/, "", name)
+                            if (name == sec) {
+                                print "config " type " \047" sec "\047"
+                                next
+                            }
+                        }
+                        { print }
+                    ' "$FILE" > "$FILE.tmp" && mv "$FILE.tmp" "$FILE"
+                else
+                    printf "\nconfig %s '%s'\n" "$VALUE" "$SECTION" >> "$FILE"
+                fi
+                exit 0
+                ;;
+            esac
+        fi
+
+        # Check if this is a section type set (no option)
+        if [ "$REST2" = "$REST" ]; then
+            # uci set egress-manager.section=type — not commonly needed
+            exit 0
+        fi
+
+        # Replace or add the option in the section
+        awk -v sec="$SECTION" -v opt="$OPTION" -v val="$VALUE" '
+            BEGIN { in_sec=0; done=0 }
+            /^config / {
+                if (in_sec && !done) {
+                    print "\toption " opt " \047" val "\047"
+                    done=1
+                }
+                in_sec=0
+                type=$2
+                gsub(/^[\047"]+|[\047"]+$/, "", type)
+                name=$3
+                gsub(/^[\047"]+|[\047"]+$/, "", name)
+                if (name == sec) in_sec=1
+            }
+            in_sec && /^[[:space:]]*option / {
+                key=$2
+                gsub(/^[\047"]+|[\047"]+$/, "", key)
+                if (key == opt && !done) {
+                    print "\toption " opt " \047" val "\047"
+                    done=1
+                    next
+                }
+            }
+            { print }
+            END {
+                if (in_sec && !done) {
+                    print "\toption " opt " \047" val "\047"
+                }
+            }
+        ' "$FILE" > "$FILE.tmp" && mv "$FILE.tmp" "$FILE"
+        ;;
+
+    add)
+        CONFIG="$1"
+        TYPE="$2"
+        if [ -z "$CONFIG" ] || [ -z "$TYPE" ]; then
+            [ "$QUIET" = "1" ] && exit 1
+            usage
+        fi
+
+        FILE="$CONFIG_DIR/$CONFIG"
+        [ -f "$FILE" ] || touch "$FILE"
+
+        # Generate a unique section name
+        SEC="cfg$(date +%s%N 2>/dev/null | tail -c 6)"
+        # Fallback if date %N not supported
+        if [ -z "$SEC" ] || [ "$SEC" = "cfg" ]; then
+            SEC="cfg$$$(echo $RANDOM)"
+        fi
+        # Ensure uniqueness
+        counter=0
+        while grep -qF "$SEC" "$FILE" 2>/dev/null && [ $counter -lt 100 ]; do
+            SEC="cfg$$$(date +%s)_$counter"
+            counter=$((counter + 1))
+        done
+
+        echo "" >> "$FILE"
+        echo "config $TYPE '$SEC'" >> "$FILE"
+        echo "$SEC"
+        ;;
+
+    add_list)
+        ARG="$1"
+        if [ -z "$ARG" ]; then
+            [ "$QUIET" = "1" ] && exit 1
+            usage
+        fi
+
+        CONFIG="${ARG%%.*}"
+        REST="${ARG#*.}"
+        SECTION="${REST%%.*}"
+        REST2="${REST#*.}"
+        OPTION="${REST2%%=*}"
+        VALUE="${REST2#*=}"
+
+        FILE="$CONFIG_DIR/$CONFIG"
+        [ -f "$FILE" ] || exit 1
+
+        # Find the section and append a list line at the end of it
+        # Must preserve the entire file, only adding one line before the next section
+        awk -v sec="$SECTION" -v opt="$OPTION" -v val="$VALUE" '
+            BEGIN { in_sec=0; added=0 }
+            /^config / {
+                if (in_sec && !added) {
+                    print "\tlist " opt " \047" val "\047"
+                    added=1
+                }
+                in_sec=0
+                type=$2
+                gsub(/^[\047"]+|[\047"]+$/, "", type)
+                name=$3
+                gsub(/^[\047"]+|[\047"]+$/, "", name)
+                if (name == sec) in_sec=1
+            }
+            { print }
+            END {
+                if (in_sec && !added) {
+                    print "\tlist " opt " \047" val "\047"
+                }
+            }
+        ' "$FILE" > "$FILE.tmp" && mv "$FILE.tmp" "$FILE"
+        ;;
+
+    delete)
+        ARG="$1"
+        if [ -z "$ARG" ]; then
+            [ "$QUIET" = "1" ] && exit 1
+            usage
+        fi
+
+        CONFIG="${ARG%%.*}"
+        REST="${ARG#*.}"
+        SECTION="${REST%%.*}"
+        REST2="${REST#*.}"
+        OPTION=""
+        if [ "$REST2" != "$REST" ]; then
+            OPTION="${REST2}"
+        fi
+
+        FILE="$CONFIG_DIR/$CONFIG"
+        [ -f "$FILE" ] || exit 1
+
+        if [ -z "$OPTION" ]; then
+            # Delete entire section
+            awk -v sec="$SECTION" '
+                BEGIN { in_sec=0 }
+                /^config / {
+                    if (in_sec) { in_sec=0 }
+                    type=$2
+                    gsub(/^[\047"]+|[\047"]+$/, "", type)
+                    name=$3
+                    gsub(/^[\047"]+|[\047"]+$/, "", name)
+                    if (name == sec) { in_sec=1; next }
+                }
+                in_sec { next }
+                !in_sec { print }
+            ' "$FILE" > "$FILE.tmp" && mv "$FILE.tmp" "$FILE"
+        else
+            # Delete specific option/list within a section
+            awk -v sec="$SECTION" -v opt="$OPTION" '
+                BEGIN { in_sec=0 }
+                /^config / {
+                    in_sec=0
+                    type=$2
+                    gsub(/^[\047"]+|[\047"]+$/, "", type)
+                    name=$3
+                    gsub(/^[\047"]+|[\047"]+$/, "", name)
+                    if (name == sec) in_sec=1
+                }
+                in_sec && /^[[:space:]]*(option|list) / {
+                    key=$2
+                    gsub(/^[\047"]+|[\047"]+$/, "", key)
+                    if (key == opt) next
+                }
+                { print }
+            ' "$FILE" > "$FILE.tmp" && mv "$FILE.tmp" "$FILE"
+        fi
+        ;;
+
+    rename)
+        ARG="$1"
+        CONFIG="${ARG%%.*}"
+        REST="${ARG#*.}"
+        SECTION="${REST%%=*}"
+        VALUE="${REST#*=}"
+        FILE="$CONFIG_DIR/$CONFIG"
+        [ -f "$FILE" ] || exit 1
+
+        awk -v sec="$SECTION" -v val="$VALUE" '
+            BEGIN { anonymous_id=0; renamed=0 }
+            /^config / {
+                type=$2
+                gsub(/^[\047"]+|[\047"]+$/, "", type)
+                name=$3
+                gsub(/^[\047"]+|[\047"]+$/, "", name)
+                if (name == "") {
+                    anonymous_id++
+                    internal=sprintf("cfg%06d", anonymous_id)
+                }
+                else {
+                    internal=name
+                }
+                if (internal == sec) {
+                    print "config " type " \047" val "\047"
+                    renamed=1
+                    next
+                }
+            }
+            { print }
+            END { if (!renamed) exit 1 }
+        ' "$FILE" > "$FILE.tmp" && mv "$FILE.tmp" "$FILE"
+        ;;
+
+    export)
+        CONFIG="$1"
+        FILE="$CONFIG_DIR/$CONFIG"
+        [ -f "$FILE" ] || exit 1
+        printf "package '%s'\n" "$CONFIG"
+        cat "$FILE"
+        ;;
+
+    import)
+        CONFIG="$1"
+        [ -n "$CONFIG" ] || exit 1
+        FILE="$CONFIG_DIR/$CONFIG"
+        TMP="$FILE.import.$$"
+        awk 'NR == 1 && /^package / { next } { print }' > "$TMP" && mv "$TMP" "$FILE"
+        ;;
+
+    commit)
+        # No-op in mock — config is already written to file
+        exit 0
+        ;;
+
+    show)
+        CONFIG="$1"
+        FILE="$CONFIG_DIR/$CONFIG"
+        [ -f "$FILE" ] || exit 1
+
+        # Output in real UCI format:
+        #   config.section_name=section_type
+        #   config.section_name.option='value'
+        #   config.section_name.option+='list_value'
+        awk -v config="$CONFIG" -v no_extended="$NO_EXTENDED" '
+            BEGIN { sec=""; sec_type=""; anonymous_id=0 }
+            /^config / {
+                sec_type=$2
+                gsub(/^[\047"]+|[\047"]+$/, "", sec_type)
+                sec_name=$3
+                gsub(/^[\047"]+|[\047"]+$/, "", sec_name)
+                type_index[sec_type]++
+                if (sec_name == "") {
+                    anonymous_id++
+                    if (no_extended == "1")
+                        sec_name=sprintf("cfg%06d", anonymous_id)
+                    else
+                        sec_name="@" sec_type "[" (type_index[sec_type] - 1) "]"
+                }
+                print config "." sec_name "=" sec_type
+            }
+            /^[[:space:]]*option / {
+                key=$2
+                gsub(/^[\047"]+|[\047"]+$/, "", key)
+                $1=""; $2=""
+                sub(/^[[:space:]]+/, "")
+                val=$0
+                gsub(/^[\047"]+|[\047"]+$/, "", val)
+                print config "." sec_name "." key "=\047" val "\047"
+            }
+            /^[[:space:]]*list / {
+                key=$2
+                gsub(/^[\047"]+|[\047"]+$/, "", key)
+                $1=""; $2=""
+                sub(/^[[:space:]]+/, "")
+                val=$0
+                gsub(/^[\047"]+|[\047"]+$/, "", val)
+                print config "." sec_name "." key "+=\047" val "\047"
+            }
+        ' "$FILE"
+        ;;
+
+    changes)
+        # No-op in mock
+        exit 0
+        ;;
+
+    revert)
+        # No-op in mock
+        exit 0
+        ;;
+
+    batch)
+        # Read commands from stdin, one per line
+        while IFS= read -r line || [ -n "$line" ]; do
+            # Skip empty lines and comments
+            [ -z "$line" ] && continue
+            case "$line" in \#*) continue ;; esac
+            uci $line
+        done
+        ;;
+
+    *)
+        [ "$QUIET" = "1" ] && exit 1
+        usage
+        ;;
+esac

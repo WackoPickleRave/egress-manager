@@ -1,0 +1,3 @@
+#!/bin/sh
+# Mock date - pass through to real date but support -u '+%Y-%m-%dT%H:%M:%SZ'
+exec /bin/date "$@"

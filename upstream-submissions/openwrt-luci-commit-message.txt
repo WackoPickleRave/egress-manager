@@ -1,0 +1,14 @@
+luci-app-egress-manager: add LuCI interface for egress-manager
+
+Add JavaScript views for status, CIDR list management, service settings, and
+logs for the egress-manager package.
+
+Declare all menu entries and ACL permissions as JSON and expose the
+`luci.egress-manager` ubus methods through a native rpcd ucode module. The
+application does not use a Lua controller or depend on the Lua runtime.
+
+The package was built with the official OpenWrt 25.12.5 and 24.10.8 SDKs. Its
+ubus methods and browser resources were runtime-tested on the official OpenWrt
+25.12.5 x86/64 image under QEMU.
+
+Signed-off-by: Your Name <you@example.com>

@@ -1,0 +1,34 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Initial setup for Egress Manager
+
+/usr/lib/egress-manager/migrate.sh || exit 1
+
+CRON_FILE=/etc/crontabs/root
+# Run hourly and let cron.sh read the current UCI hour. This keeps schedule
+# changes made in LuCI effective without rewriting the crontab.
+CRON_LINE="0 * * * * /usr/lib/egress-manager/cron.sh scheduled"
+
+mkdir -p /etc/crontabs
+CRON_TMP=$(mktemp /etc/crontabs/.root.XXXXXX) || exit 1
+if [ -f "$CRON_FILE" ]; then
+    grep -v "/usr/lib/egress-manager/cron.sh" "$CRON_FILE" > "$CRON_TMP" 2>/dev/null || true
+fi
+# Keep the lightweight hourly entry installed. cron.sh reads enabled,
+# auto_update, and update_hour from current UCI on every invocation.
+printf '%s\n' "$CRON_LINE" >> "$CRON_TMP"
+if [ ! -f "$CRON_FILE" ] || ! cmp -s "$CRON_TMP" "$CRON_FILE"; then
+    mv -f "$CRON_TMP" "$CRON_FILE"
+    /etc/init.d/cron enable 2>/dev/null || true
+    /etc/init.d/cron restart 2>/dev/null || true
+else
+    rm -f "$CRON_TMP"
+    /etc/init.d/cron enable 2>/dev/null || true
+fi
+
+# Enable init script; restart may defer until WAN comes up during first boot.
+/etc/init.d/egress-manager enable 2>/dev/null || true
+/etc/init.d/egress-manager restart 2>/dev/null || true
+/etc/init.d/rpcd restart 2>/dev/null || true
+
+exit 0

@@ -1,0 +1,5 @@
+/etc/egress-manager/sources/
+/etc/egress-manager/downloads/
+/etc/egress-manager/materialized/
+/etc/egress-manager/domain-cache/
+/etc/egress-manager/list-status/

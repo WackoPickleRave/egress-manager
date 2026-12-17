@@ -1,0 +1,70 @@
+# syntax=docker/dockerfile:1
+
+ARG OPENWRT_ROOTFS_URL=https://downloads.openwrt.org/releases/25.12.5/targets/x86/64/openwrt-25.12.5-x86-64-rootfs.tar.gz
+ARG OPENWRT_ROOTFS_SHA256=2dae4250b1b742062ed5787adcdc9dd6d26c7f69f94ced46548eb512d5957e8a
+
+FROM --platform=$BUILDPLATFORM alpine:3.19 AS rootfs
+
+ARG OPENWRT_ROOTFS_URL
+ARG OPENWRT_ROOTFS_SHA256
+
+RUN apk add --no-cache ca-certificates curl
+RUN set -eux; \
+    mkdir -p /openwrt-rootfs; \
+    curl -4 -fL --connect-timeout 10 --max-time 120 --retry 5 --retry-delay 2 \
+        "$OPENWRT_ROOTFS_URL" -o /tmp/openwrt-rootfs.tar.gz; \
+    echo "$OPENWRT_ROOTFS_SHA256  /tmp/openwrt-rootfs.tar.gz" | sha256sum -c -; \
+    tar -xzf /tmp/openwrt-rootfs.tar.gz -C /openwrt-rootfs
+
+FROM scratch
+
+ARG OPENWRT_DOWNLOADS_URL=https://downloads.openwrt.org
+
+SHELL ["/bin/ash", "-c"]
+
+COPY --from=rootfs /openwrt-rootfs/ /
+COPY docker/openwrt-apk-install.sh /usr/local/bin/openwrt-apk-install.sh
+
+RUN set -eux; \
+    mkdir -p /var/lock /var/run /tmp/apk-cache; \
+    chmod +x /usr/local/bin/openwrt-apk-install.sh; \
+    downloads_url="${OPENWRT_DOWNLOADS_URL%/}"; \
+    sed -i "s#https://downloads.openwrt.org#${downloads_url}#g" /etc/apk/repositories.d/distfeeds.list; \
+    APK_RETRIES=5 /usr/local/bin/openwrt-apk-install.sh \
+        ca-bundle \
+        conntrack \
+        curl \
+        flock \
+        ip-full \
+        jsonfilter \
+        luci \
+        luci-base \
+        luci-mod-admin-full \
+        luci-mod-network \
+        luci-mod-status \
+        luci-mod-system \
+        luci-theme-bootstrap \
+        nftables-json \
+        resolveip \
+        rpcd \
+        rpcd-mod-ucode \
+        shadow-chpasswd \
+        uhttpd \
+        uhttpd-mod-ubus; \
+    rm -rf /tmp/apk-cache/*
+
+COPY openwrt-packages/net/egress-manager/files/ /
+COPY openwrt-luci/applications/luci-app-egress-manager/root/ /
+COPY openwrt-luci/applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/ /www/luci-static/resources/view/egress-manager/
+COPY docker/openwrt-luci-entrypoint.sh /usr/local/bin/openwrt-luci-entrypoint.sh
+
+RUN set -eux; \
+    chmod +x /usr/lib/egress-manager/*.sh; \
+    chmod +x /usr/share/rpcd/ucode/egress-manager.uc; \
+    chmod +x /etc/init.d/egress-manager; \
+    chmod +x /etc/uci-defaults/50-egress-manager; \
+    chmod +x /usr/local/bin/openwrt-luci-entrypoint.sh
+
+EXPOSE 80
+
+ENTRYPOINT ["/usr/local/bin/openwrt-luci-entrypoint.sh"]

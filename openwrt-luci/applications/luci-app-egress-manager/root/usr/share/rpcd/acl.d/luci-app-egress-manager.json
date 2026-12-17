@@ -1,0 +1,25 @@
+{
+    "luci-app-egress-manager": {
+        "description": "Grant access to Egress Manager configuration",
+        "read": {
+            "uci": [ "egress-manager" ],
+            "ubus": {
+                "luci.egress-manager": [ "status", "runtime", "list_status", "logs", "get_interfaces", "get_network_interfaces", "job_status" ]
+            },
+            "file": {
+                "/var/run/egress-manager/state.json": [ "read" ],
+                "/etc/egress-manager/sources/*": [ "read" ],
+                "/etc/egress-manager/list-status/*": [ "read" ]
+            }
+        },
+        "write": {
+            "uci": [ "egress-manager" ],
+            "ubus": {
+                "luci.egress-manager": [ "apply", "cleanup", "update_list", "force_egress", "validate" ]
+            },
+            "file": {
+                "/etc/egress-manager/sources/*": [ "write" ]
+            }
+        }
+    }
+}

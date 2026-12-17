@@ -1,0 +1,98 @@
+#!/bin/sh /etc/rc.common
+# SPDX-License-Identifier: MIT
+# shellcheck disable=SC2034 # START, STOP and USE_PROCD are consumed by rc.common.
+# Egress Manager init script
+
+START=99
+STOP=10
+USE_PROCD=1
+
+RUN_DIR=/var/run/egress-manager
+
+adopt_legacy_state() {
+    local file
+
+    mkdir -p "$RUN_DIR"
+    # Releases up to 1.2 kept runtime ownership on flash; adopt it once so
+    # cleanup still knows what an in-place upgrade left installed.
+    for file in state.json state.json.pending; do
+        [ -f "/etc/egress-manager/$file" ] || continue
+        [ -f "$RUN_DIR/$file" ] || cp -f "/etc/egress-manager/$file" "$RUN_DIR/$file"
+        rm -f "/etc/egress-manager/$file"
+    done
+}
+
+ensure_valid_model() {
+    local model_dir
+
+    model_dir=$(mktemp -d) || return 1
+    if /usr/lib/egress-manager/model.sh "$model_dir" >/dev/null 2>&1; then
+        rm -rf "$model_dir"
+        return 0
+    fi
+    if [ -f /usr/lib/egress-manager/migrate.sh ]; then
+        logger -t egress-manager -p daemon.warn \
+            "configuration validation failed; running schema migration"
+        sh /usr/lib/egress-manager/migrate.sh >/dev/null 2>&1 || true
+        if /usr/lib/egress-manager/model.sh "$model_dir" >/dev/null 2>&1; then
+            rm -rf "$model_dir"
+            return 0
+        fi
+    fi
+    rm -rf "$model_dir"
+    return 1
+}
+
+start_service() {
+    local enabled
+
+    adopt_legacy_state
+    enabled="$(uci -q get egress-manager.global.enabled 2>/dev/null)"
+    [ "$enabled" = "1" ] || return 0
+    ensure_valid_model || logger -t egress-manager -p daemon.warn \
+        "start: Egress Manager configuration validation failed"
+
+    procd_open_instance health
+    procd_set_param command /usr/lib/egress-manager/health.sh daemon
+    procd_set_param respawn 3600 5 5
+    procd_close_instance
+}
+
+stop_service() {
+    /usr/lib/egress-manager/health.sh deactivate
+}
+
+# Reconcile in place: a configuration change must not tear down routing and
+# drop every established connection before the new rules are ready.
+reload_service() {
+    local pending_async=0
+
+    if [ "$(uci -q get egress-manager.global.enabled 2>/dev/null)" != "1" ]; then
+        stop
+        return 0
+    fi
+    if ! ensure_valid_model; then
+        logger -t egress-manager -p daemon.err \
+            "reload rejected: invalid Egress Manager configuration"
+        return 1
+    fi
+    # Materialize fast local/inline IP Lists synchronously; defer slow remote
+    # downloads and DNS resolutions to a detached refresh so LuCI Save & Apply
+    # never times out and rolls back.
+    /usr/lib/egress-manager/update.sh changed-local >/dev/null 2>&1 || true
+    if /usr/lib/egress-manager/update.sh has-pending-async >/dev/null 2>&1; then
+        pending_async=1
+    fi
+    start
+    if ! EGRESS_MANAGER_SKIP_ASYNC_UPDATE=1 /usr/lib/egress-manager/health.sh apply >/dev/null 2>&1; then
+        logger -t egress-manager -p daemon.err "reload: routing apply failed"
+        return 1
+    fi
+    if [ "$pending_async" = "1" ]; then
+        { /usr/lib/egress-manager/update.sh changed && /usr/lib/egress-manager/health.sh apply; } </dev/null >/dev/null 2>&1 &
+    fi
+}
+
+service_triggers() {
+    procd_add_reload_trigger egress-manager
+}

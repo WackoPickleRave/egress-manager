@@ -1,0 +1,14 @@
+egress-manager: add policy-based egress router
+
+Add an architecture-independent OpenWrt service that routes configured IPv4
+CIDR destinations through a selected egress using nftables marks and policy
+routing.
+
+The package supports local, inline, and remote CIDR lists, transactional rule
+application, cleanup, procd integration, and priority-based egress health
+checks. Include a package-feed functional test for CIDR validation.
+
+The package was built with the official OpenWrt 25.12.5 and 24.10.8 SDKs and
+runtime-tested on the official OpenWrt 25.12.5 x86/64 image under QEMU.
+
+Signed-off-by: Your Name <you@example.com>

@@ -1,0 +1,695 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:172
+msgid "Actions"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:211
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:158
+msgid "Active"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:159
+msgid "Active / Total Groups"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:153
+msgid "Active Egress"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:161
+msgid "Active Lists"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:162
+msgid "Add List"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:49
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:57
+msgid "Another Egress Manager operation replaced this one."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:177
+msgid "Apply Rules"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:98
+msgid "Automatic List Updates"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:168
+msgid "Block Ingress IPv6"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:261
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:276
+msgid "Blocking ingress IPv6 requires an inet nftables table family."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:220
+msgid "Cancel"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:97
+msgid "Check Command"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:105
+msgid "Check command must contain {device}."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:117
+msgid "Choose another default Group in Settings before deleting this Group."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:137
+msgid "Choose another default Group in Settings before disabling this Group."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:164
+msgid ""
+"Clamp forwarded IPv4 TCP SYN MSS to the egress path MTU to avoid stalls on "
+"tunnels with smaller MTU."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:56
+msgid ""
+"Configure ingress traffic handling, source refreshes, health timing, and "
+"routing identifiers."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:202
+msgid "Confirm"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:108
+msgid "Connect Delay"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:229
+msgid "Content"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:179
+msgid "Content Type"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:181
+msgid ""
+"Contiguous 32-bit bitmask reserved for Egress Manager firewall marks. Must "
+"cover the Firewall Mark Base."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:168
+msgid "Current Errors"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:91
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:102
+msgid "DNS lookup failed"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:84
+msgid ""
+"Dedicated routing table number or name managed by Egress Manager for router "
+"replies."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:116
+msgid "Default Connect Delay"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:64
+msgid "Default Egress Group"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:163
+msgid "Default Group"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:165
+msgid "Default Group Active Egress"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:166
+msgid "Default Group Device"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:164
+msgid "Default Group Status"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:248
+msgid "Default routing"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:55
+msgid ""
+"Define reusable outbound networks. Health is shared everywhere an Egress is "
+"used."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:143
+msgid "Disable or move every List using this Group before disabling it."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:78
+msgid "Disabled"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:181
+msgid "Domains"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:99
+msgid ""
+"Download remote sources daily at the update hour and re-resolve domain Lists "
+"every hour."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:246
+msgid "Download via Egress"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:61
+msgid "Edit Egress"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:161
+msgid "Edit List"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:187
+msgid "Egress"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:185
+msgid "Egress Group"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:88
+msgid "Egress Groups"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:155
+#: applications/luci-app-egress-manager/root/usr/share/luci/menu.d/luci-app-egress-manager.json:3
+msgid "Egress Manager"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/logs.js:40
+msgid "Egress Manager Logs"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:55
+msgid "Egress Manager Settings"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:247
+msgid "Egress used to download the Remote URL."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:54
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:57
+#: applications/luci-app-egress-manager/root/usr/share/luci/menu.d/luci-app-egress-manager.json:48
+msgid "Egresses"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:60
+msgid "Enable Egress Manager"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:87
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:130
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:191
+msgid "Enabled"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:128
+msgid "Enter a decimal integer or a hexadecimal value beginning with 0x."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:259
+msgid "Enter a valid nftables table as \"inet <name>\" or \"ip <name>\"."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:122
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:158
+msgid "Error"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/logs.js:16
+msgid "Error: %s"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:257
+msgid "Errors"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:196
+msgid "Failed to apply rules: %s"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:215
+msgid "Failed to remove rules: %s"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:246
+msgid "Fallback to Default Group"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:122
+msgid "Firewall Mark Base"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:191
+msgid "Firewall Mark Base must be greater than zero."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:196
+msgid "Firewall Mark Base must fit inside the Firewall Mark Mask."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:180
+msgid "Firewall Mark Mask"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:206
+msgid "Firewall Mark Mask must be a nonzero contiguous 32-bit bitmask."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:211
+msgid "Firewall Mark Mask must cover the Firewall Mark Base."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:123
+msgid ""
+"First firewall mark allocated to an Egress Group. Decimal and hexadecimal "
+"values are accepted."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:296
+msgid "Force Activate"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:282
+msgid "Force Activate failed: %s"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:58
+msgid "Global Settings"
+msgstr ""
+
+#: applications/luci-app-egress-manager/root/usr/share/rpcd/acl.d/luci-app-egress-manager.json:3
+msgid "Grant access to Egress Manager configuration"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:173
+msgid "Group"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:163
+msgid "Group Members"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:91
+#: applications/luci-app-egress-manager/root/usr/share/luci/menu.d/luci-app-egress-manager.json:56
+msgid "Groups"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:110
+msgid "Health Check Interval"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:104
+msgid "Hour of day (0-23) used by the daily source refresh."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:180
+msgid "IPv4 / CIDR"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:247
+msgid ""
+"If every Egress in this Group is unavailable, route this List through the "
+"default Group. Disable this option to block the matching traffic instead."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:158
+msgid "Inactive"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:87
+msgid "Ingress Interfaces"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:173
+msgid "Inline Editor"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:91
+msgid "Interface Managed Externally"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:233
+msgid "JSON Path"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:255
+msgid "JSON Path must be a single-line jsonfilter expression."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:167
+msgid "Last Apply"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:117
+msgid "Last Check"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:252
+msgid "Last Update"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:279
+msgid "List is already up to date."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:288
+msgid "List update failed. Apply pending configuration first."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:292
+msgid "List update failed: %s"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:278
+msgid "List updated and routing rules applied."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:154
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:157
+#: applications/luci-app-egress-manager/root/usr/share/luci/menu.d/luci-app-egress-manager.json:24
+msgid "Lists"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:174
+msgid "Local File"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:195
+msgid "Local Path"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:201
+msgid "Local Path must be absolute."
+msgstr ""
+
+#: applications/luci-app-egress-manager/root/usr/share/luci/menu.d/luci-app-egress-manager.json:40
+msgid "Logs"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:162
+msgid "Materialized Addresses"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:80
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:128
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:169
+msgid "Name"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/logs.js:19
+msgid "No Egress Manager log entries found."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:160
+msgid "Online / Total Egresses"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:92
+msgid "Only check and route through this interface. Never bring it up or down."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:83
+msgid "OpenWrt Network"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:234
+msgid ""
+"Optional jsonfilter expression to extract entries from a JSON source "
+"(leading @ is added automatically). Use [*] for arrays, .key or "
+"[\"key-name\"] for object fields, and [@.field=\"value\"] to filter array "
+"objects (operators: =, !=, <, <=, >, >=, &&, ||). Examples: ru.msk[*], "
+"response.servers[*].host, response.servers[@.type=\"SteamCache\"].host."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:89
+msgid "Order reusable Egresses independently inside each traffic Group."
+msgstr ""
+
+#: applications/luci-app-egress-manager/root/usr/share/luci/menu.d/luci-app-egress-manager.json:16
+msgid "Overview"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:201
+msgid "Priority"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:262
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/logs.js:46
+msgid "Refresh"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:169
+msgid ""
+"Reject global IPv6 traffic (2000::/3) from ingress interfaces so clients do "
+"not bypass IPv4 policy routing. Requires an inet nftables table."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:296
+msgid "Release Force"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:175
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:204
+msgid "Remote URL"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:211
+msgid "Remote URL must use HTTP or HTTPS."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:74
+msgid "Remove this Egress from every Group before deleting it."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:82
+msgid ""
+"Remove this Egress from every List Download via Egress setting before "
+"deleting it."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:122
+msgid "Remove this Group from all Lists and delete its memberships first."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:300
+msgid "Return this Group to its priority order"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:155
+msgid ""
+"Route IPv4/CIDR or resolved domain addresses through an Egress Group. "
+"Changes remain visible while staged and are activated with Save & Apply."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:145
+msgid "Routing ID"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:131
+msgid "Routing Table Base"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:222
+msgid "Routing Table Base must be a positive integer."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:225
+msgid ""
+"Routing Table Base must be between 1 and 2147483647 and must not be 0, 253, "
+"254, or 255."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:136
+msgid "Rule Priority Base"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:235
+msgid "Rule Priority Base must be a positive integer."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:247
+msgid "Rule Priority Base must be between 1 and 32765."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:245
+msgid ""
+"Rule Priority Base must be between 2 and 32765 when WAN Reply routing is "
+"enabled."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:193
+msgid "Rules applied successfully."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:212
+msgid "Rules removed."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:111
+msgid "Seconds between health checks of every enabled Egress."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:117
+msgid "Seconds to wait after activating an Egress before its first check."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:158
+msgid "Service Status"
+msgstr ""
+
+#: applications/luci-app-egress-manager/root/usr/share/luci/menu.d/luci-app-egress-manager.json:32
+msgid "Settings"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:98
+msgid ""
+"Shell command run as root; exit status 0 means online. It is stopped after "
+"15 seconds. {device}, {network} and {gateway} are substituted; on tunnels "
+"without a gateway, {gateway} probes 8.8.8.8 through the device."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:172
+msgid "Source"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:76
+msgid ""
+"Source IPv4 and gateway are discovered from this device. Leave this and the "
+"table empty to disable."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:112
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:149
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:206
+msgid "Status"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:182
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:218
+msgid "Stop / Cleanup"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:163
+msgid "TCP MSS Clamping"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:132
+msgid "The List operation completed, but its status could not be refreshed: %s"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:283
+msgid "The List was updated, but routing apply failed: %s"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:72
+msgid "The default Group must be enabled."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:243
+msgid "The inline source must not be empty."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:73
+msgid "This Egress is already present in the selected Group."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:331
+msgid ""
+"This List has uncommitted changes. Click Save & Apply before running Update "
+"Now."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:203
+msgid ""
+"This stops Egress Manager and removes its routing and nftables rules until "
+"the next Apply Rules, configuration change, or reboot. Continue?"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:88
+msgid ""
+"Traffic entering through these interfaces is processed by Egress Manager."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:65
+msgid ""
+"Traffic from an ingress interface that does not match any List uses this "
+"Group."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/logs.js:31
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/logs.js:58
+msgid "Unable to read logs: %s"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:37
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:45
+msgid "Unable to start the operation."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/egresses.js:114
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:151
+msgid "Unknown"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:284
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:192
+msgid "Unknown apply error"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/overview.js:211
+msgid "Unknown cleanup error"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/groups.js:279
+msgid "Unknown error"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:103
+msgid "Update Hour"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/lists.js:263
+msgid "Update Now"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:75
+msgid "WAN Reply Output Device"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:92
+msgid ""
+"WAN Reply Output Device and WAN Reply Routing Table must be set together or "
+"both left empty."
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:83
+msgid "WAN Reply Routing Table"
+msgstr ""
+
+#: applications/luci-app-egress-manager/htdocs/luci-static/resources/view/egress-manager/settings.js:141
+msgid "nftables Table"
+msgstr ""

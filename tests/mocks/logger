@@ -1,0 +1,6 @@
+#!/bin/sh
+# Mock logger for testing - silent by default
+# Only outputs when EGRESS_MANAGER_DEBUG=1
+if [ "${EGRESS_MANAGER_DEBUG:-0}" = "1" ]; then
+    echo "[LOGGER] $*" >&2
+fi

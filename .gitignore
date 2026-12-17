@@ -1,0 +1,13 @@
+# Build artifacts and generated packages
+artifacts/
+*.apk
+*.ipk
+
+# Local upstream feed checkouts
+upstream-workspaces/
+
+# OS and Python cache files
+.DS_Store
+**/.DS_Store
+**/__pycache__/
+*.py[cod]
